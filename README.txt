@@ -22,7 +22,7 @@ PRIVACIDAD Y RENDIMIENTO:
   de metadatos EXIF/GPS/camara.
 - Todas las firmas/hashes y miniaturas viven solo en RAM y se descartan al
   cerrar la aplicacion.
-- Optimizado para volumenes grandes (~9 TB / 16 GB RAM) con lectura por bloques,
+- Optimizado para volumenes grandes (9 TB+ / 16 GB RAM) con lectura por bloques,
   procesamiento por lotes y exclusiones automaticas de carpetas del sistema de
   Windows (Windows, Program Files, ProgramData, AppData, $Recycle.Bin,
   System Volume Information y _CUARENTENA_DUPLICADOS).

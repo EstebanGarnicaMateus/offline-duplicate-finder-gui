@@ -1,27 +1,41 @@
-# Offline Duplicate Finder GUI (100% Local Python Desktop App)
+# Offline Duplicate Finder GUI (Local Python Desktop App)
 
-A minimalist, **100% offline Windows desktop application** written in **Python** to scan multiple folders/drives, detect both exact binary duplicates and perceptually similar media, review side-by-side previews, and quarantine discarded copies safely with zero cloud calls.
+A minimalist, **100% offline Windows desktop application** written in **Python** to scan multiple folders or drives, detect exact binary duplicates and perceptually similar media, review side-by-side previews, and quarantine extra copies safely with zero cloud calls.
 
-## Key Engineering Highlights
-- **Zero Cloud / Zero Telemetry:** Strictly local execution—no external APIs, no internet access, no tracking.
-- **Modular Pipeline Architecture:**
-  - `scanner.py` — Multi-directory file tree discovery.
-  - `exact_matcher.py` — Byte-size pre-filtering + binary hash verification.
-  - `media_hasher.py` — Perceptual similarity matching for images/media of different quality or resolution.
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Select Folders / Drives] --> B[scanner.py Tree Walk]
+    B --> C[exact_matcher.py Size + Hash]
+    B --> D[media_hasher.py Perceptual Hash]
+    C --> E[scorer.py Quality Ranking]
+    D --> E
+    E --> F[review_window.py Side-by-Side UI]
+    F --> G[quarantine.py Safe Move]
+```
+
+## Key Highlights
+- **Zero Cloud & Zero Disk Traces:** Runs entirely offline (`python -B main.py`) with hashes and previews kept in RAM and discarded when the app closes.
+- **Modular Pipeline (`app/`):**
+  - `scanner.py` — Multi-directory file tree discovery with Windows system folder exclusions.
+  - `exact_matcher.py` — Byte-size pre-filtering followed by binary hash verification.
+  - `media_hasher.py` — Perceptual similarity matching for resized or recompressed images/media.
   - `scorer.py` — Automatic ranking to suggest keeping the highest-quality original.
-  - `quarantine.py` — Non-destructive quarantine workflow (never auto-deletes files permanently).
-- **Desktop GUI (`app/ui/`):** Interactive `main_window.py` and `review_window.py` with thumbnail previews (`previews.py`).
+  - `quarantine.py` — Non-destructive quarantine workflow (simulation mode enabled by default; never permanently deletes files).
+- **Desktop GUI (`app/ui/`):** `main_window.py` and `review_window.py` with thumbnail previews (`previews.py`).
 
 ## Tech Stack
 - **Language:** Python 3.10+
-- **GUI & Media:** Tkinter / CustomTkinter, Pillow (see `requirements.txt`)
+- **Libraries:** `CustomTkinter`, `Pillow`, `ImageHash`, `OpenCV`, `NumPy` (see `requirements.txt`; optional `pillow-heif` for `.heic` photos)
 
 ## Quickstart
 ```powershell
 pip install -r requirements.txt
-python main.py
+python -B main.py
 ```
+On Windows, you can also double-click `Iniciar_Duplicados.bat`.
 
 ## Author
-**Esteban Garnica Mateus** — Physicist | Process Automation Specialist & Data Analyst  
-[LinkedIn](https://www.linkedin.com/in/esteban-garnica-mateus/) · [GitHub](https://github.com/EstebanGarnicaMateus)
+**Esteban Garnica Mateus** — Physicist · Junior Data Analyst & Process Automation  
+[Portfolio](https://estebangarnicamateus.github.io/) · [LinkedIn](https://www.linkedin.com/in/esteban-garnica-mateus/) · [GitHub](https://github.com/EstebanGarnicaMateus)
